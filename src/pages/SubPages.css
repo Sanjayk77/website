@@ -1,0 +1,218 @@
+.subpage {
+  min-height: 65vh;
+  padding: clamp(56px, 8vw, 100px) clamp(22px, 6vw, 84px) 90px;
+  background: #fffaf3;
+}
+
+.subpage__header {
+  max-width: 760px;
+  margin: 0 auto 54px;
+  text-align: center;
+}
+
+.subpage__eyebrow {
+  color: #ae5b25;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.subpage__header h1 {
+  margin: 15px 0;
+  color: #57232d;
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 1.1;
+}
+
+.subpage__header > p:last-child {
+  color: #78635a;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.about-page {
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 90px);
+  margin: 0 auto;
+}
+
+.about-page__image {
+  height: clamp(320px, 42vw, 520px);
+  overflow: hidden;
+  border-radius: 26px;
+  background: #ead9c8;
+}
+
+.about-page__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.about-page__content h2 {
+  margin: 16px 0;
+  color: #57232d;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.15;
+}
+
+.about-page__content > p:not(.subpage__eyebrow) {
+  margin-top: 16px;
+  color: #78635a;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.subpage__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 26px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: #902638;
+  color: white;
+  font-weight: 700;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.subpage__button:hover {
+  transform: translateY(-2px);
+  background: #6f1c2b;
+}
+
+.gallery-page__grid {
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.gallery-page__item {
+  overflow: hidden;
+  border: 1px solid #e8d5bf;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 4px 16px rgba(67, 37, 22, 0.08);
+}
+
+.gallery-page__item img {
+  width: 100%;
+  height: clamp(300px, 42vw, 480px);
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.gallery-page__item figcaption {
+  padding: 16px 20px;
+  color: #59242e;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.gallery-page__note,
+.contact-page__location {
+  margin: 32px auto 0;
+  color: #78635a;
+  text-align: center;
+}
+
+.gallery-page__note a {
+  color: #902638;
+  font-weight: 700;
+}
+
+.contact-page {
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 auto;
+}
+
+.contact-page__card {
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px;
+  border: 1px solid #e8d5bf;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 4px 16px rgba(67, 37, 22, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.contact-page__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(67, 37, 22, 0.1);
+}
+
+.contact-page__label {
+  color: #ae5b25;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-page__label--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.contact-page__label--whatsapp svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.contact-page__value {
+  margin-top: 12px;
+  color: #57232d;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  font-weight: 700;
+}
+
+.contact-page__detail {
+  margin-top: 8px;
+  color: #78635a;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .about-page {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page__image {
+    max-height: 420px;
+  }
+
+  .contact-page {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .contact-page__card {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 540px) {
+  .gallery-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
