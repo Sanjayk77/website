@@ -2,6 +2,22 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Run with Docker
+
+Build and start the production website:
+
+```sh
+docker compose up --build -d
+```
+
+Open [http://localhost:8080](http://localhost:8080). The container serves the built site with Nginx and supports direct navigation to the app's pages.
+
+Stop the website:
+
+```sh
+docker compose down
+```
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

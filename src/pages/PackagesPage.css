@@ -338,15 +338,13 @@
 }
 
 .backdrop-card__image-wrap {
-  height: clamp(220px, 22vw, 290px);
-  overflow: hidden;
   background: #ead9c8;
 }
 
 .backdrop-card__image {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .backdrop-card__body {
@@ -514,10 +512,6 @@
   .backdrop-section__grid {
     grid-template-columns: 1fr;
     max-width: 520px;
-  }
-
-  .backdrop-card__image-wrap {
-    height: 260px;
   }
 
   .add-ons {

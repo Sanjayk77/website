@@ -1,11 +1,16 @@
 import React from 'react';
 import Footer from '../components/Footer';
 import './PackagesPage.css';
-import pasniSet from '../assets/hero-image.jpg';
+import basicPackageImage from '../assets/package-basic.jpeg';
+import standardPackageImage from '../assets/package-standard.jpeg';
+import fullPackageImage from '../assets/package-full.jpeg';
+import basicBackdropImage from '../assets/backdrop.jpeg';
+import fullBackdropImage from '../assets/backdrop2.jpeg';
 
 const PASNI_PACKAGES = [
   {
     name: 'Basic',
+    image: basicPackageImage,
     descriptor: 'Simple · Elegant · Perfect',
     description: 'Perfect for a simple and beautiful Pasni celebration.',
     price: '$60',
@@ -13,6 +18,7 @@ const PASNI_PACKAGES = [
   },
   {
     name: 'Standard',
+    image: standardPackageImage,
     descriptor: 'Complete · Traditional · Popular',
     description: 'Our most popular package with all the traditional essentials.',
     price: '$80',
@@ -29,6 +35,7 @@ const PASNI_PACKAGES = [
   },
   {
     name: 'Full',
+    image: fullPackageImage,
     descriptor: 'Grand · Traditional · Premium',
     description: 'A complete package for a grand Pasni celebration.',
     price: '$100',
@@ -51,14 +58,14 @@ const PASNI_PACKAGES = [
 const BACKDROP_PACKAGES = [
   {
     name: 'Basic Backdrop',
+    image: fullBackdropImage,
     price: '$70',
-    imagePosition: 'center 52%',
     items: ['Tripod Stand', '6 Curtains (2 White, 2 Red, 2 Yellow)'],
   },
   {
     name: 'Full Backdrop',
+    image: basicBackdropImage,
     price: '$100',
-    imagePosition: 'center 64%',
     items: ['Heavy Duty Stand', 'Velvet Curtains / Silk Curtains', 'Flower Garland'],
   },
 ];
@@ -97,12 +104,12 @@ function CheckList({ items }) {
 }
 
 function PasniCard({ packageInfo }) {
-  const { name, descriptor, description, price, featured = false, items } = packageInfo;
+  const { name, image, descriptor, description, price, featured = false, items } = packageInfo;
 
   return (
     <article className={`pasni-card${featured ? ' pasni-card--featured' : ''}`}>
       <div className="pasni-card__image-wrap">
-        <img src={pasniSet} alt={`${name} traditional Pasni set`} className="pasni-card__image" />
+        <img src={image} alt={`${name} traditional Pasni set`} className="pasni-card__image" />
         {featured && <span className="pasni-card__badge">Most loved</span>}
       </div>
       <div className="pasni-card__body">
@@ -121,16 +128,15 @@ function PasniCard({ packageInfo }) {
 }
 
 function BackdropCard({ packageInfo }) {
-  const { name, price, items, imagePosition } = packageInfo;
+  const { name, image, price, items } = packageInfo;
 
   return (
     <article className="backdrop-card">
       <div className="backdrop-card__image-wrap">
         <img
-          src={pasniSet}
+          src={image}
           alt={`${name} setup`}
           className="backdrop-card__image"
-          style={{ objectPosition: imagePosition }}
           loading="lazy"
         />
       </div>

@@ -44,10 +44,15 @@ export default function ContactPage() {
             <span className="contact-page__value">Saraz Rental</span>
             <span className="contact-page__detail">Visit our Facebook page and send us a message.</span>
           </a>
-          <a className="contact-page__card" href="mailto:hello@sarazpasnirental.com.au">
-            <span className="contact-page__label">Email</span>
-            <span className="contact-page__value">Send us an email</span>
-            <span className="contact-page__detail">hello@sarazpasnirental.com.au</span>
+          <a
+            className="contact-page__card"
+            href="https://www.instagram.com/sarazrental/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="contact-page__label">Instagram</span>
+            <span className="contact-page__value">@sarazrental</span>
+            <span className="contact-page__detail">See our latest setups and send a message.</span>
           </a>
         </section>
         <p className="contact-page__location">Serving families across Melbourne, Australia.</p>
