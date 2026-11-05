@@ -188,16 +188,25 @@
   display: none;
   flex-direction: column;
   background-color: var(--color-white);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-4) var(--space-6) var(--space-6);
+  border-top: 0 solid var(--color-border);
+  padding: 0 var(--space-6);
   gap: var(--space-1);
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transition: max-height 0.35s ease, padding 0.35s ease, border-width 0.35s ease,
+    visibility 0s linear 0.35s;
 }
 
 .navbar__mobile-menu--open {
   max-height: 400px;
+  border-top-width: 1px;
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  visibility: visible;
+  pointer-events: auto;
+  transition: max-height 0.35s ease, padding 0.35s ease, border-width 0.35s ease,
+    visibility 0s;
 }
 
 .navbar__mobile-link {

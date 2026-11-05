@@ -3,7 +3,11 @@
    ============================================ */
 
 .features {
-  background-color: #EDE3D5;  /* slightly warmer/darker beige than hero */
+  background: linear-gradient(
+    to bottom,
+    var(--color-cream) 0,
+    #EDE3D5 150px
+  );
   padding: var(--space-20) 0 var(--space-20);
 }
 

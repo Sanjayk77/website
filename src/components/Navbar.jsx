@@ -73,7 +73,6 @@ export default function Navbar() {
         <a href="/contact" className="navbar__cta" id="nav-reserve-btn">
           Reserve Your Date
         </a>
-
         {/* ── Mobile Hamburger ── */}
         <button
           className={`navbar__hamburger ${menuOpen ? 'navbar__hamburger--open' : ''}`}
