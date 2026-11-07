@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Footer.css';
 
 const EXPLORE_LINKS = [
@@ -10,6 +10,47 @@ const EXPLORE_LINKS = [
 ];
 
 export default function Footer() {
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareMessage, setShareMessage] = useState('');
+  const shareDialog = useRef(null);
+  const shareUrl = `${window.location.origin}/`;
+  const shareText = `Take a look at Saraz Pasni Rental: ${shareUrl}`;
+
+  useEffect(() => {
+    const dialog = shareDialog.current;
+    if (!dialog) return;
+
+    if (shareOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!shareOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [shareOpen]);
+
+  async function copyWebsiteLink() {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareMessage('Website link copied. Share it with a friend!');
+    } catch {
+      setShareMessage('Could not copy the link. Please try another sharing option.');
+    }
+  }
+
+  async function shareWithDevice() {
+    try {
+      await navigator.share({
+        title: 'Saraz Pasni Rental',
+        text: 'Take a look at Saraz Pasni Rental.',
+        url: shareUrl,
+      });
+      setShareOpen(false);
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        setShareMessage('Unable to open the device share menu. Please choose another option.');
+      }
+    }
+  }
+
   return (
     <footer className="footer">
       <div className="footer__inner">
@@ -48,6 +89,85 @@ export default function Footer() {
           </p>
 
           <p className="footer__tagline">TRADITION · CULTURE · LOVE</p>
+          <button
+            className="footer__share-button"
+            type="button"
+            onClick={() => {
+              setShareMessage('');
+              setShareOpen(true);
+            }}
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 3.5h4v4M16.5 3.5l-7 7" />
+              <path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v8A1.5 1.5 0 0 0 5.5 16h8a1.5 1.5 0 0 0 1.5-1.5V11" />
+            </svg>
+            Refer to a friend
+          </button>
+          {shareMessage && <p className="footer__share-message" role="status">{shareMessage}</p>}
+          <dialog
+            className="share-dialog"
+            ref={shareDialog}
+            aria-labelledby="share-dialog-title"
+            onClose={() => setShareOpen(false)}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setShareOpen(false);
+            }}
+          >
+            <div className="share-dialog__content">
+              <button
+                className="share-dialog__close"
+                type="button"
+                aria-label="Close sharing options"
+                onClick={() => setShareOpen(false)}
+              >
+                ×
+              </button>
+              <p className="share-dialog__eyebrow">Spread the joy</p>
+              <h2 id="share-dialog-title">Share with a friend</h2>
+              <p className="share-dialog__description">Choose how you’d like to share Saraz Pasni Rental.</p>
+              <div className="share-dialog__options">
+                <a
+                  className="share-option"
+                  href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShareOpen(false)}
+                >
+                  <span className="share-option__icon share-option__icon--whatsapp" aria-hidden="true">W</span>
+                  WhatsApp
+                </a>
+                <a
+                  className="share-option"
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShareOpen(false)}
+                >
+                  <span className="share-option__icon share-option__icon--facebook" aria-hidden="true">f</span>
+                  Facebook
+                </a>
+                <a
+                  className="share-option"
+                  href={`mailto:?subject=${encodeURIComponent('Saraz Pasni Rental')}&body=${encodeURIComponent(shareText)}`}
+                  onClick={() => setShareOpen(false)}
+                >
+                  <span className="share-option__icon share-option__icon--email" aria-hidden="true">@</span>
+                  Email
+                </a>
+                <button className="share-option" type="button" onClick={copyWebsiteLink}>
+                  <span className="share-option__icon share-option__icon--copy" aria-hidden="true">↗</span>
+                  Copy link
+                </button>
+                {typeof navigator.share === 'function' && (
+                  <button className="share-option share-option--device" type="button" onClick={shareWithDevice}>
+                    <span className="share-option__icon share-option__icon--device" aria-hidden="true">•••</span>
+                    More options
+                  </button>
+                )}
+              </div>
+              {shareMessage && <p className="share-dialog__message" role="status">{shareMessage}</p>}
+            </div>
+          </dialog>
         </div>
 
         {/* ── Column 2: Explore Links ── */}
