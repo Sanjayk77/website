@@ -82,195 +82,6 @@
   text-transform: uppercase;
 }
 
-.footer__share-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: var(--space-6);
-  padding: 11px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.88);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: background-color var(--transition), border-color var(--transition);
-}
-
-.footer__share-button:hover {
-  border-color: var(--color-amber);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.footer__share-button svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
-}
-
-.footer__share-message {
-  max-width: 320px;
-  margin-top: 10px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
-.share-dialog {
-  width: min(440px, calc(100% - 32px));
-  max-width: none;
-  margin: auto;
-  padding: 0;
-  overflow: visible;
-  border: 1px solid #e8d5bf;
-  border-radius: 24px;
-  background: #fffaf3;
-  color: #2c1810;
-  box-shadow: 0 24px 80px rgba(30, 12, 14, 0.28);
-}
-
-.share-dialog::backdrop {
-  background: rgba(32, 16, 16, 0.58);
-  backdrop-filter: blur(3px);
-}
-
-.share-dialog__content {
-  position: relative;
-  padding: 34px;
-}
-
-.share-dialog__close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: transparent;
-  color: #78635a;
-  font-size: 1.7rem;
-  line-height: 1;
-}
-
-.share-dialog__close:hover {
-  background: #f2e8de;
-  color: #57232d;
-}
-
-.share-dialog__eyebrow {
-  color: #ae5b25;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-
-.share-dialog__content h2 {
-  margin-top: 9px;
-  color: #57232d;
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
-  line-height: 1.2;
-}
-
-.share-dialog__description {
-  margin-top: 9px;
-  color: #78635a;
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.share-dialog__options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.share-option {
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid #eadbce;
-  border-radius: 13px;
-  background: #fff;
-  color: #57232d;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--transition), background-color var(--transition),
-    transform var(--transition);
-}
-
-.share-option:hover {
-  transform: translateY(-1px);
-  border-color: #c99a7c;
-  background: #fffdf9;
-}
-
-.share-option:focus-visible,
-.share-dialog__close:focus-visible {
-  outline: 3px solid rgba(144, 38, 56, 0.35);
-  outline-offset: 2px;
-}
-
-.share-option__icon {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #f4e9e5;
-  color: #7b1b2e;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.share-option__icon--whatsapp {
-  background: #e7f7ed;
-  color: #168b48;
-}
-
-.share-option__icon--facebook {
-  background: #e8f0fe;
-  color: #1877f2;
-  font-family: Arial, sans-serif;
-  font-size: 1.35rem;
-}
-
-.share-option__icon--email {
-  font-size: 0.82rem;
-}
-
-.share-option__icon--copy {
-  font-size: 1.3rem;
-}
-
-.share-option__icon--device {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-}
-
-.share-option--device {
-  grid-column: 1 / -1;
-}
-
-.share-dialog__message {
-  margin-top: 16px;
-  color: #57232d;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
 /* ── Nav & Contact Columns ── */
 .footer__nav-title {
   font-family: var(--font-sans);
@@ -315,6 +126,29 @@
 
 .footer__contact-link:hover {
   color: var(--color-white);
+}
+
+.footer__map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f0c27b;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.footer__map-link:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__map-link svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
 }
 
 .footer__contact-text {
