@@ -193,16 +193,23 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://instagram.com/sarazpasnirental"
+                href="https://www.instagram.com/sarazrental/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer__contact-link"
               >
-                @sarazpasnirental
+                @sarazrental
               </a>
             </li>
             <li>
-              <span className="footer__contact-text">Melbourne, Australia</span>
+              <a
+                href="https://maps.app.goo.gl/MNK9DCka4Q74Gwer7?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer__contact-link"
+              >
+                Melbourne, Australia
+              </a>
             </li>
           </ul>
         </div>
