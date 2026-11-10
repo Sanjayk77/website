@@ -1,4 +1,5 @@
 import React from 'react';
+import traditionImage from '../assets/about.jpg';
 import './TraditionSection.css';
 
 export default function TraditionSection() {
@@ -10,7 +11,7 @@ export default function TraditionSection() {
         <div className="tradition__image-col">
           <div className="tradition__image-wrapper">
             <img
-              src="/tradition-image.jpg"
+              src={traditionImage}
               alt="A baby being fed rice during a Nepali Pasni ceremony"
               className="tradition__image"
               onError={(e) => {
@@ -64,7 +65,7 @@ export default function TraditionSection() {
             can be fully present for the moment.
           </p>
 
-          <a href="#about" className="tradition__link" id="tradition-our-story-link">
+          <a href="/about" className="tradition__link" id="tradition-our-story-link">
             Our story
             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.75"

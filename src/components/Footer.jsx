@@ -96,7 +96,7 @@ export default function Footer() {
                   />
                   <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
-                <span>View us on Google Maps</span>
+                <span>Find Us</span>
               </a>
             </li>
           </ul>
