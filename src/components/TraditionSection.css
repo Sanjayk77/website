@@ -179,8 +179,9 @@
     padding: var(--space-12) 0;
   }
 
-  .tradition__inner {
-    gap: var(--space-8);
+  .tradition__image {
+    object-fit: contain;
+    object-position: center center;
   }
 
   .tradition__card {
@@ -188,21 +189,6 @@
     margin-top: var(--space-4);
     flex-direction: row;
     align-items: center;
-    gap: var(--space-3);
-    width: 100%;
     max-width: 100%;
-    padding: 0.875rem 1rem;
-    border-radius: 12px;
-  }
-
-  .tradition__card-icon {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-  }
-
-  .tradition__card-text {
-    font-size: clamp(0.95rem, 4vw, 1.1rem);
-    line-height: 1.35;
   }
 }
