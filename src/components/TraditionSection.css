@@ -179,9 +179,24 @@
     padding: var(--space-12) 0;
   }
 
+  .tradition__inner {
+    padding: 0;
+  }
+
+  .tradition__image-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .tradition__image-wrapper {
+    width: min(100%, 360px);
+    margin: 0 auto;
+  }
+
   .tradition__image {
-    object-fit: contain;
-    object-position: center center;
+    object-fit: cover;
+    object-position: center 28%;
+    transform: scale(1.08);
   }
 
   .tradition__card {
