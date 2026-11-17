@@ -201,6 +201,10 @@
     transform: scale(1.18);
   }
 
+  .tradition__content {
+    padding: 0 var(--space-4);
+  }
+
   .tradition__card {
     position: static;
     margin-top: var(--space-4);

@@ -3,6 +3,7 @@ import Hero from '../components/Hero';
 import Footer from '../components/Footer';
 import FeaturesSection from '../components/FeaturesSection';
 import TraditionSection from '../components/TraditionSection';
+import GoogleReviewsSection from '../components/GoogleReviewsSection';
 
 export default function HomePage() {
   return (
@@ -10,6 +11,7 @@ export default function HomePage() {
       <Hero />
       <TraditionSection />
       <FeaturesSection />
+      <GoogleReviewsSection />
       <Footer />
     </>
   );
