@@ -269,36 +269,41 @@
 }
 
 .share-option__icon {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   display: grid;
   place-items: center;
   border-radius: 50%;
+  overflow: hidden;
   background: #f4e9e5;
   color: #7b1b2e;
   font-size: 1rem;
   font-weight: 800;
 }
 
+.share-option__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .share-option__icon--whatsapp {
-  background: #e7f7ed;
-  color: #168b48;
+  background: #25d366;
 }
 
 .share-option__icon--facebook {
-  background: #e8f0fe;
-  color: #1877f2;
-  font-family: Arial, sans-serif;
-  font-size: 1.35rem;
-}
-
-.share-option__icon--email {
-  font-size: 0.82rem;
+  background: #0866ff;
 }
 
 .share-option__icon--copy {
   font-size: 1.3rem;
+}
+
+.share-option--copy {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 12px) / 2);
 }
 
 .share-option__icon--device {

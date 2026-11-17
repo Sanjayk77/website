@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import whatsappIcon from '../assets/whatsapp.png';
+import facebookIcon from '../assets/facebook.png';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -179,7 +181,9 @@ export default function Navbar() {
               rel="noopener noreferrer"
               onClick={() => setShareOpen(false)}
             >
-              <span className="share-option__icon share-option__icon--whatsapp" aria-hidden="true">W</span>
+              <span className="share-option__icon share-option__icon--whatsapp" aria-hidden="true">
+                <img src={whatsappIcon} alt="" />
+              </span>
               WhatsApp
             </a>
             <a
@@ -189,18 +193,12 @@ export default function Navbar() {
               rel="noopener noreferrer"
               onClick={() => setShareOpen(false)}
             >
-              <span className="share-option__icon share-option__icon--facebook" aria-hidden="true">f</span>
+              <span className="share-option__icon share-option__icon--facebook" aria-hidden="true">
+                <img src={facebookIcon} alt="" />
+              </span>
               Facebook
             </a>
-            <a
-              className="share-option"
-              href={`mailto:?subject=${encodeURIComponent('Saraz Pasni Rental')}&body=${encodeURIComponent(shareText)}`}
-              onClick={() => setShareOpen(false)}
-            >
-              <span className="share-option__icon share-option__icon--email" aria-hidden="true">@</span>
-              Email
-            </a>
-            <button className="share-option" type="button" onClick={copyWebsiteLink}>
+            <button className="share-option share-option--copy" type="button" onClick={copyWebsiteLink}>
               <span className="share-option__icon share-option__icon--copy" aria-hidden="true">↗</span>
               Copy link
             </button>
