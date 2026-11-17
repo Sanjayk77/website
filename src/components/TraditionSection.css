@@ -185,11 +185,12 @@
 
   .tradition__image-col {
     display: flex;
+    flex-direction: column;
     justify-content: center;
   }
 
   .tradition__image-wrapper {
-    width: min(100%, 390px);
+    width: 100%;
     margin: 0 auto;
     border-radius: 18px;
   }
