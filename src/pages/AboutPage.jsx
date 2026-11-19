@@ -7,16 +7,16 @@ export default function AboutPage() {
   return (
     <>
       <div className="subpage">
-        <header className="subpage__header">
+        <header className="subpage__header" data-scroll-reveal>
           <p className="subpage__eyebrow">The meaning behind the moment</p>
           <h1>About Saraz</h1>
           <p>Thoughtful Pasni rentals that bring tradition, family, and celebration together.</p>
         </header>
         <section className="about-page">
-          <div className="about-page__image">
+          <div className="about-page__image" data-scroll-reveal>
             <img src={aboutImage} alt="Pasni celebration setup" />
           </div>
-          <div className="about-page__content">
+          <div className="about-page__content" data-scroll-reveal data-scroll-delay="1">
             <p className="subpage__eyebrow">Tradition · Culture · Love</p>
             <h2>A beautiful beginning, made easier.</h2>
             <p>

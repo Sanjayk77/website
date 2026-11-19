@@ -103,11 +103,15 @@ function CheckList({ items }) {
   );
 }
 
-function PasniCard({ packageInfo }) {
+function PasniCard({ packageInfo, index }) {
   const { name, image, descriptor, description, price, featured = false, items } = packageInfo;
 
   return (
-    <article className={`pasni-card${featured ? ' pasni-card--featured' : ''}`}>
+    <article
+      className={`pasni-card${featured ? ' pasni-card--featured' : ''}`}
+      data-scroll-reveal
+      data-scroll-delay={String(index + 1)}
+    >
       <div className="pasni-card__image-wrap">
         <img src={image} alt={`${name} traditional Pasni set`} className="pasni-card__image" />
         {featured && <span className="pasni-card__badge">Most loved</span>}
@@ -127,11 +131,15 @@ function PasniCard({ packageInfo }) {
   );
 }
 
-function BackdropCard({ packageInfo }) {
+function BackdropCard({ packageInfo, index }) {
   const { name, image, price, items } = packageInfo;
 
   return (
-    <article className="backdrop-card">
+    <article
+      className="backdrop-card"
+      data-scroll-reveal
+      data-scroll-delay={String(index + 1)}
+    >
       <div className="backdrop-card__image-wrap">
         <img
           src={image}
@@ -157,7 +165,7 @@ export default function PackagesPage() {
       <section className="packages-hero" aria-labelledby="packages-heading">
         <div className="packages-hero__ornament packages-hero__ornament--left" aria-hidden="true" />
         <div className="packages-hero__ornament packages-hero__ornament--right" aria-hidden="true" />
-        <div className="packages-hero__content">
+        <div className="packages-hero__content" data-scroll-reveal>
           <p className="packages-eyebrow">Traditional Nepali Pasni Sets</p>
           <h1 id="packages-heading">A package for every<br />celebration</h1>
           <p className="packages-hero__description">
@@ -169,27 +177,27 @@ export default function PackagesPage() {
 
       <section className="pasni-packages" aria-label="Pasni set packages">
         <div className="pasni-packages__grid">
-          {PASNI_PACKAGES.map((packageInfo) => (
-            <PasniCard key={packageInfo.name} packageInfo={packageInfo} />
+          {PASNI_PACKAGES.map((packageInfo, index) => (
+            <PasniCard key={packageInfo.name} packageInfo={packageInfo} index={index} />
           ))}
         </div>
       </section>
 
       <section className="backdrop-section" aria-labelledby="backdrop-heading">
-        <div className="section-heading">
+        <div className="section-heading" data-scroll-reveal>
           <p className="section-heading__eyebrow"><span />Complete the setting<span /></p>
           <h2 id="backdrop-heading">Backdrop packages</h2>
           <p>Add a beautiful, elegant backdrop to frame your baby’s special day.</p>
         </div>
         <div className="backdrop-section__grid">
-          {BACKDROP_PACKAGES.map((packageInfo) => (
-            <BackdropCard key={packageInfo.name} packageInfo={packageInfo} />
+          {BACKDROP_PACKAGES.map((packageInfo, index) => (
+            <BackdropCard key={packageInfo.name} packageInfo={packageInfo} index={index} />
           ))}
         </div>
       </section>
 
       <section className="add-ons" aria-labelledby="add-ons-heading">
-        <div className="add-ons__intro">
+        <div className="add-ons__intro" data-scroll-reveal>
           <p className="add-ons__eyebrow"><span />Make it your own</p>
           <h2 id="add-ons-heading">Extra items &amp; add-ons</h2>
           <p>Add individual traditional pieces to complete your Pasni setup.</p>
@@ -200,7 +208,7 @@ export default function PackagesPage() {
             </svg>
           </a>
         </div>
-        <ul className="add-ons__list">
+        <ul className="add-ons__list" data-scroll-reveal data-scroll-delay="1">
           {ADD_ONS.map((item) => (
             <li key={item}>
               <svg viewBox="0 0 16 16" aria-hidden="true">

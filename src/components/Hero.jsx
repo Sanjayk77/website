@@ -5,7 +5,7 @@ import heroImage from '../assets/hero-image.jpg';
 export default function Hero() {
   return (
     <section className="hero" id="home" aria-labelledby="hero-heading">
-      <div className="hero__content">
+      <div className="hero__content" data-scroll-reveal>
 
         {/* Location tag */}
         <div className="hero__location" aria-label="Location: Melbourne, Australia">
@@ -54,7 +54,7 @@ export default function Hero() {
       </div>
 
       {/* Hero Image */}
-      <div className="hero__image-wrapper" aria-hidden="true">
+      <div className="hero__image-wrapper" aria-hidden="true" data-scroll-reveal>
         <img
           src={heroImage}
           alt="Traditional Nepali Pasni ceremony setup with red velvet cushions and gold embroidery"

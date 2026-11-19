@@ -48,7 +48,7 @@ export default function FeaturesSection() {
   return (
     <section className="features" id="packages" aria-labelledby="features-heading">
       {/* ── Section Header ── */}
-      <div className="features__header">
+      <div className="features__header" data-scroll-reveal>
         <div className="features__label" aria-label="Section: Rent with Ease">
           <span className="features__label-line" aria-hidden="true" />
           RENT WITH EASE
@@ -65,7 +65,13 @@ export default function FeaturesSection() {
       {/* ── Feature Cards ── */}
       <div className="features__grid">
         {FEATURES.map(({ id, icon, title, description }) => (
-          <div key={id} className="features__card" id={`feature-${id}`}>
+          <div
+            key={id}
+            className="features__card"
+            id={`feature-${id}`}
+            data-scroll-reveal
+            data-scroll-delay={id === 'curated' ? '1' : id === 'delivery' ? '2' : '3'}
+          >
             <div className="features__card-icon" aria-hidden="true">
               {icon}
             </div>

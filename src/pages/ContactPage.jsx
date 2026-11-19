@@ -60,12 +60,12 @@ export default function ContactPage() {
   return (
     <>
       <div className="subpage">
-        <header className="subpage__header">
+        <header className="subpage__header" data-scroll-reveal>
           <p className="subpage__eyebrow">Your date is special</p>
           <h1>Let’s plan your Pasni</h1>
           <p>Get in touch to ask about availability, packages, or individual items.</p>
         </header>
-        <section className="contact-enquiry" aria-labelledby="contact-enquiry-heading">
+        <section className="contact-enquiry" aria-labelledby="contact-enquiry-heading" data-scroll-reveal>
           <h2 className="contact-enquiry__heading" id="contact-enquiry-heading">
             Send an enquiry
           </h2>
@@ -134,7 +134,7 @@ export default function ContactPage() {
             </div>
           </form>
         </section>
-        <section className="contact-social" aria-labelledby="contact-social-heading">
+        <section className="contact-social" aria-labelledby="contact-social-heading" data-scroll-reveal>
           <h2 className="contact-social__heading" id="contact-social-heading">Connect with us on</h2>
           <nav className="contact-social__links" aria-label="Connect with Saraz Rental">
             {SOCIAL_LINKS.map(({ name, href, ariaLabel, icon }) => (
@@ -154,7 +154,9 @@ export default function ContactPage() {
             ))}
           </nav>
         </section>
-        <p className="contact-page__location">Serving families across Melbourne, Australia.</p>
+        <p className="contact-page__location" data-scroll-reveal>
+          Serving families across Melbourne, Australia.
+        </p>
       </div>
       <Footer />
     </>

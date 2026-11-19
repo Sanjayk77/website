@@ -21,20 +21,25 @@ export default function GalleryPage() {
   return (
     <>
       <div className="subpage">
-        <header className="subpage__header">
+        <header className="subpage__header" data-scroll-reveal>
           <p className="subpage__eyebrow">A glimpse of the celebration</p>
           <h1>Our Gallery</h1>
           <p>Traditional details and thoughtful Pasni setups, prepared with care.</p>
         </header>
         <section className="gallery-page__grid" aria-label="Pasni rental gallery">
-          {GALLERY_IMAGES.map((image) => (
-            <figure className="gallery-page__item" key={image.src}>
+          {GALLERY_IMAGES.map((image, index) => (
+            <figure
+              className="gallery-page__item"
+              key={image.src}
+              data-scroll-reveal
+              data-scroll-delay={String((index % 3) + 1)}
+            >
               <img src={image.src} alt={image.alt} loading="lazy" />
               <figcaption>{image.caption}</figcaption>
             </figure>
           ))}
         </section>
-        <p className="gallery-page__note">
+        <p className="gallery-page__note" data-scroll-reveal>
           Follow <a href="https://instagram.com/sarazpasnirental" target="_blank" rel="noopener noreferrer">@sarazpasnirental</a> to see more of our setups.
         </p>
       </div>

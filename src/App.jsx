@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import './index.css';
 import './App.css';
@@ -19,11 +19,37 @@ const PAGES = {
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const Page = PAGES[path] || HomePage;
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const revealElements = mainRef.current.querySelectorAll('[data-scroll-reveal]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scroll-reveal--visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px',
+    });
+
+    revealElements.forEach((element) => {
+      element.classList.add('scroll-reveal');
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="app">
       <Navbar />
-      <main>
+      <main ref={mainRef}>
         <Page />
       </main>
     </div>

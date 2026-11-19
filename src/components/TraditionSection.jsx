@@ -8,7 +8,7 @@ export default function TraditionSection() {
       <div className="tradition__inner">
 
         {/* ── Left: Image + Floating Card ── */}
-        <div className="tradition__image-col">
+        <div className="tradition__image-col" data-scroll-reveal>
           <div className="tradition__image-wrapper">
             <img
               src={traditionImage}
@@ -42,7 +42,7 @@ export default function TraditionSection() {
         </div>
 
         {/* ── Right: Content ── */}
-        <div className="tradition__content">
+        <div className="tradition__content" data-scroll-reveal data-scroll-delay="1">
           <div className="tradition__label" aria-label="Section: The Tradition">
             <span className="tradition__label-line" aria-hidden="true" />
             THE TRADITION

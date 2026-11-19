@@ -67,6 +67,38 @@ img {
   display: block;
 }
 
+body .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition: opacity 560ms ease, transform 560ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body .scroll-reveal--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+body [data-scroll-delay="1"] {
+  transition-delay: 80ms;
+}
+
+body [data-scroll-delay="2"] {
+  transition-delay: 160ms;
+}
+
+body [data-scroll-delay="3"] {
+  transition-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .scroll-reveal,
+  body .scroll-reveal--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 a {
   text-decoration: none;
   color: inherit;

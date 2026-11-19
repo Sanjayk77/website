@@ -22,7 +22,7 @@ export default function GoogleReviewsSection() {
   return (
     <section className="google-reviews" aria-labelledby="google-reviews-heading">
       <div className="google-reviews__inner">
-        <div className="google-reviews__header">
+        <div className="google-reviews__header" data-scroll-reveal>
           <div className="google-reviews__label">GOOGLE REVIEWS</div>
           <h2 className="google-reviews__heading" id="google-reviews-heading">
             Kind words from our families
@@ -42,7 +42,12 @@ export default function GoogleReviewsSection() {
 
         <div className="google-reviews__grid">
           {REVIEWS.map(({ name, quote }) => (
-            <article className="google-reviews__card" key={name}>
+            <article
+              className="google-reviews__card"
+              key={name}
+              data-scroll-reveal
+              data-scroll-delay={name === 'Vineet' ? '1' : name === 'Sushma' ? '2' : '3'}
+            >
               <span className="google-reviews__card-stars" aria-label="5 out of 5 stars">
                 ★★★★★
               </span>
