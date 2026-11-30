@@ -73,12 +73,12 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://www.instagram.com/sarazrental/"
+                href="https://www.instagram.com/sarazpasni_rental"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer__contact-link"
               >
-                @sarazrental
+                @sarazpasni_rental
               </a>
             </li>
             <li>

@@ -21,8 +21,8 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com/sarazrental/',
-    ariaLabel: 'Visit @sarazrental on Instagram',
+    href: 'https://www.instagram.com/sarazpasni_rental',
+    ariaLabel: 'Visit @sarazpasni_rental on Instagram',
     icon: instagramIcon,
   },
   {
